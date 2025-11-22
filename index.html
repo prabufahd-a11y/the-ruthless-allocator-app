@@ -1,0 +1,396 @@
+<!-- BACKGROUND DECORATION (Financial Charts) -->
+<div class="fixed inset-0 z-0 pointer-events-none overflow-hidden opacity-10">
+    <!-- Chart lines using SVG -->
+    <svg class="absolute top-20 left-0 w-full h-96 text-neon" fill="none" stroke="currentColor" viewBox="0 0 1000 200" preserveAspectRatio="none">
+        <path stroke-width="2" d="M0,150 C100,100 200,180 300,80 C400,120 500,40 600,100 C700,160 800,20 900,60 L1000,10" />
+    </svg>
+    <svg class="absolute bottom-0 right-0 w-2/3 h-64 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 1000 200" preserveAspectRatio="none">
+        <path stroke-width="2" d="M0,200 C150,180 250,100 400,150 C500,80 600,120 700,50 C800,90 900,20 1000,0" />
+    </svg>
+    
+    <!-- Floating Symbols -->
+    <div class="absolute top-1/4 left-10 text-6xl animate-float text-slate-700"><i class="fa-solid fa-chart-line"></i></div>
+    <div class="absolute bottom-1/3 right-10 text-8xl animate-float text-slate-700" style="animation-delay: 1s;"><i class="fa-solid fa-coins"></i></div>
+    <div class="absolute top-10 right-1/4 text-4xl animate-float text-slate-700" style="animation-delay: 2s;"><i class="fa-solid fa-bullseye"></i></div>
+</div>
+
+<!-- MAIN CONTAINER -->
+<div class="relative z-10 max-w-2xl mx-auto px-4 py-10 md:py-16">
+    
+    <!-- HEADER -->
+    <header class="text-center mb-12">
+        <div class="inline-block border border-neon px-3 py-1 rounded text-xs font-mono text-neon mb-4 tracking-widest uppercase">Financial Reality Check</div>
+        <h1 class="text-4xl md:text-5xl font-bold tracking-tight text-white mb-2">THE RUTHLESS <span class="text-neon">ALLOCATOR</span></h1>
+        <p class="text-slate-400 text-lg">Stop ngeluh gaji numpang lewat. Atur atau hancur.</p>
+    </header>
+
+    <!-- SECTION 1: THE INTERROGATION (INPUT) -->
+    <section id="inputSection" class="glass-panel rounded-2xl p-6 md:p-8 shadow-2xl shadow-neon/10 transition-all duration-500">
+        <h2 class="text-xl font-bold mb-6 flex items-center gap-2">
+            <i class="fa-solid fa-terminal text-neon"></i> 
+            INPUT DATA (Jujur woii!)
+        </h2>
+
+        <div class="space-y-6">
+            <!-- Income -->
+            <div>
+                <label class="block text-sm font-medium text-slate-400 mb-2 uppercase tracking-wider">Pemasukan Bersih (Gaji + Sampingan)</label>
+                <div class="relative">
+                    <span class="absolute left-4 top-3.5 text-slate-500 font-mono">Rp</span>
+                    <input type="number" id="income" placeholder="0" class="w-full bg-slate-900 border border-slate-700 rounded-lg py-3 pl-12 pr-4 text-white font-mono text-lg focus:outline-none focus:border-neon focus:ring-1 focus:ring-neon transition-colors placeholder-slate-600">
+                </div>
+            </div>
+
+            <!-- Fixed Cost -->
+            <div>
+                <label class="block text-sm font-medium text-slate-400 mb-2 uppercase tracking-wider flex justify-between">
+                    <span>Pengeluaran Wajib (Fixed Cost)</span>
+                    <span class="text-xs text-slate-500 lowercase italic">*kos, cicilan, listrik, makan pokok</span>
+                </label>
+                <div class="relative">
+                    <span class="absolute left-4 top-3.5 text-slate-500 font-mono">Rp</span>
+                    <input type="number" id="fixedCost" placeholder="0" class="w-full bg-slate-900 border border-slate-700 rounded-lg py-3 pl-12 pr-4 text-white font-mono text-lg focus:outline-none focus:border-neon focus:ring-1 focus:ring-neon transition-colors placeholder-slate-600">
+                </div>
+            </div>
+
+            <!-- Mode Selection -->
+            <div>
+                <label class="block text-sm font-medium text-slate-400 mb-3 uppercase tracking-wider">Pilih Level Penderitaan</label>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                    <!-- Santai -->
+                    <label class="cursor-pointer relative">
+                        <input type="radio" name="mode" value="santai" class="peer sr-only">
+                        <div class="p-4 rounded-lg border border-slate-700 bg-slate-800 hover:bg-slate-750 transition-all peer-checked:border-neon peer-checked:bg-neon/10 text-center h-full">
+                            <div class="text-neon font-bold mb-1">SANTAI</div>
+                            <div class="text-xs text-slate-400">Invest 10%<br>Darurat 5%</div>
+                        </div>
+                    </label>
+                    <!-- Normal -->
+                    <label class="cursor-pointer relative">
+                        <input type="radio" name="mode" value="normal" checked class="peer sr-only">
+                        <div class="p-4 rounded-lg border border-slate-700 bg-slate-800 hover:bg-slate-750 transition-all peer-checked:border-neon peer-checked:bg-neon/10 text-center h-full">
+                            <div class="text-neon font-bold mb-1">NORMAL</div>
+                            <div class="text-xs text-slate-400">Invest 20%<br>Darurat 10%</div>
+                        </div>
+                    </label>
+                    <!-- Hardcore -->
+                    <label class="cursor-pointer relative">
+                        <input type="radio" name="mode" value="hardcore" class="peer sr-only">
+                        <div class="p-4 rounded-lg border border-slate-700 bg-slate-800 hover:bg-slate-750 transition-all peer-checked:border-neon peer-checked:bg-neon/10 text-center h-full">
+                            <div class="text-red-500 font-bold mb-1">SIKSA GW</div>
+                            <div class="text-xs text-slate-400">Invest 40%<br>Darurat 10%</div>
+                        </div>
+                    </label>
+                </div>
+            </div>
+
+            <button onclick="calculateAll()" class="w-full bg-neon text-slate-950 font-bold py-4 rounded-lg text-lg hover:bg-lime-300 hover:scale-[1.01] transition-all shadow-[0_0_20px_rgba(57,255,20,0.4)]">
+                HAJAR! <i class="fa-solid fa-bolt ml-2"></i>
+            </button>
+        </div>
+    </section>
+
+    <!-- SECTION 2: THE VERDICT (RESULT) -->
+    <section id="resultSection" class="hidden mt-8 space-y-8">
+        
+        <!-- Main Numbers -->
+        <div id="mainCard" class="glass-panel rounded-2xl p-6 md:p-8 border-l-4 border-l-neon relative overflow-hidden">
+            <div class="absolute top-0 right-0 p-4 opacity-10 text-9xl text-white rotate-12 pointer-events-none">
+                <i class="fa-solid fa-money-bill-wave"></i>
+            </div>
+
+            <h3 class="text-slate-400 text-sm uppercase tracking-widest mb-2">Potong Ini DULU (Wajib!):</h3>
+            <div class="flex flex-col md:flex-row items-baseline gap-2 mb-6">
+                <span class="text-4xl md:text-5xl font-mono font-bold text-neon" id="displayInvest">Rp 0</span>
+                <span class="text-slate-500 text-sm font-mono">/ bulan masukin Reksadana/Saham</span>
+            </div>
+
+            <!-- Stacked Bar -->
+            <div class="w-full h-6 bg-slate-800 rounded-full overflow-hidden flex mb-4 text-xs font-bold text-slate-900">
+                <div id="barInvest" class="bg-neon flex items-center justify-center transition-all duration-1000" style="width: 0%">INV</div>
+                <div id="barEmergency" class="bg-amber-500 flex items-center justify-center transition-all duration-1000" style="width: 0%">EM</div>
+                <div id="barFixed" class="bg-slate-500 flex items-center justify-center transition-all duration-1000" style="width: 0%">FIX</div>
+                <div id="barSpending" class="bg-blue-500 flex items-center justify-center transition-all duration-1000" style="width: 0%">SISA</div>
+            </div>
+            
+            <!-- Breakdown Legend -->
+            <div class="grid grid-cols-2 gap-4 text-sm font-mono">
+                <div class="flex justify-between border-b border-slate-800 pb-1">
+                    <span class="text-amber-500">Dana Darurat</span>
+                    <span id="displayEmergency">Rp 0</span>
+                </div>
+                <div class="flex justify-between border-b border-slate-800 pb-1">
+                    <span class="text-slate-400">Fixed Cost</span>
+                    <span id="displayFixed">Rp 0</span>
+                </div>
+            </div>
+
+            <!-- Sisa Duit Jajan -->
+            <div class="mt-6 bg-slate-900/50 p-4 rounded-lg border border-slate-700">
+                <div class="flex justify-between items-center mb-2">
+                    <span class="text-blue-400 font-bold">Sisa Duit Seneng-Seneng</span>
+                    <span class="text-xl font-mono text-white" id="displaySpending">Rp 0</span>
+                </div>
+                <div class="flex justify-between items-center text-xs md:text-sm">
+                    <span class="text-slate-500">Jatah harian lu cuma:</span>
+                    <span class="font-mono text-neon" id="displayDaily">Rp 0 / hari</span>
+                </div>
+            </div>
+
+            <!-- AI Warning Box -->
+            <div id="aiBox" class="mt-6 p-4 bg-slate-800 border-l-4 border-yellow-500 text-slate-300 text-sm italic">
+                <i class="fa-solid fa-robot mr-2"></i> <span id="aiText">Menunggu input...</span>
+            </div>
+        </div>
+
+        <!-- SECTION 3: SIMULATOR (WHAT-IF) -->
+        <div class="glass-panel rounded-2xl p-6 md:p-8">
+            <h3 class="text-xl font-bold mb-4 text-white"><i class="fa-solid fa-flask text-purple-500 mr-2"></i>Simulator Masa Depan</h3>
+            <p class="text-slate-400 text-sm mb-6">Geser slider buat liat efek "menyiksa diri" sekarang demi masa depan.</p>
+
+            <div class="mb-6">
+                <div class="flex justify-between mb-2 font-mono text-sm">
+                    <span>Investasi: <span id="simPercent" class="text-neon">20%</span></span>
+                    <span id="simNominal" class="text-slate-400">Rp 0</span>
+                </div>
+                <input type="range" id="investSlider" min="5" max="70" value="20" class="w-full h-2 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-neon">
+                <div class="flex justify-between text-xs text-slate-600 mt-1">
+                    <span>Pelit</span>
+                    <span>Wajar</span>
+                    <span>CRAZY RICH</span>
+                </div>
+            </div>
+
+            <div class="bg-gradient-to-r from-slate-900 to-slate-800 p-4 rounded-lg border border-slate-700 text-center">
+                <p class="text-xs text-slate-400 uppercase tracking-widest mb-1">Proyeksi 5 Tahun (Return 8%)</p>
+                <div class="text-3xl font-mono font-bold text-white mb-2" id="futureValue">Rp 0</div>
+                <p class="text-xs text-slate-500 italic" id="simQuote">"Bisa beli motor cash nih."</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 4: PRINCIPLES (EDUCATION) -->
+    <section class="mt-16 border-t border-slate-800 pt-10">
+        <h2 class="text-2xl font-bold mb-6 text-center text-white">Prinsip Investasi (Biar Gak Boncos)</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- Card 1 -->
+            <div class="bg-slate-900 p-5 rounded-xl border border-slate-800 hover:border-neon/50 transition-colors group">
+                <div class="text-3xl mb-3 text-slate-600 group-hover:text-neon transition-colors"><i class="fa-solid fa-layer-group"></i></div>
+                <h3 class="font-bold text-white mb-2">Jangan Taruh Telur Sebasket</h3>
+                <p class="text-sm text-slate-400">Namanya <strong>Diversifikasi</strong>. Jangan all-in di satu saham atau crypto. Kalau jatuh, pecah semua. Sebar duit lu: Saham, Reksadana, Emas.</p>
+            </div>
+            <!-- Card 2 -->
+            <div class="bg-slate-900 p-5 rounded-xl border border-slate-800 hover:border-amber-500/50 transition-colors group">
+                <div class="text-3xl mb-3 text-slate-600 group-hover:text-amber-500 transition-colors"><i class="fa-solid fa-shield-halved"></i></div>
+                <h3 class="font-bold text-white mb-2">Dana Darurat itu WAJIB</h3>
+                <p class="text-sm text-slate-400">Sebelum lu sok-sokan invest saham gorengan, pastiin lu punya duit nganggur minimal <strong>3-6x pengeluaran bulanan</strong>. Buat jaga-jaga kalau di-PHK.</p>
+            </div>
+            <!-- Card 3 -->
+            <div class="bg-slate-900 p-5 rounded-xl border border-slate-800 hover:border-blue-500/50 transition-colors group">
+                <div class="text-3xl mb-3 text-slate-600 group-hover:text-blue-500 transition-colors"><i class="fa-solid fa-hourglass-half"></i></div>
+                <h3 class="font-bold text-white mb-2">Konsisten > Nominal</h3>
+                <p class="text-sm text-slate-400">Invest 100rb tiap bulan tapi rutin (DCA) itu jauh lebih sakti daripada invest 10 juta sekali doang terus lupa. Time in the market beats timing the market.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="text-center mt-20 text-slate-600 text-sm font-mono">
+        <p>The Ruthless Allocator © 2025</p>
+        <p class="text-xs mt-2">Not financial advice. Just common sense.</p>
+    </footer>
+
+</div>
+
+<!-- JAVASCRIPT LOGIC -->
+<script>
+    // State Variables
+    let currentIncome = 0;
+    let currentFixed = 0;
+    let currentMode = 'normal';
+    
+    // Format Currency IDR
+    const formatIDR = (number) => {
+        return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(number);
+    };
+
+    // Main Calculate Function
+    function calculateAll() {
+        // 1. Get Inputs
+        const incomeInput = document.getElementById('income').value;
+        const fixedInput = document.getElementById('fixedCost').value;
+        
+        // Validate
+        if (!incomeInput || incomeInput <= 0) {
+            alert("Isi pemasukannya woy! Mana bisa ngatur duit kalau 0.");
+            return;
+        }
+
+        currentIncome = parseFloat(incomeInput);
+        currentFixed = parseFloat(fixedInput || 0);
+
+        // Get Mode
+        const modes = document.getElementsByName('mode');
+        for(let i = 0; i < modes.length; i++){
+            if(modes[i].checked){
+                currentMode = modes[i].value;
+            }
+        }
+
+        // Set Percentages based on Mode
+        let investPct = 0.20;
+        let emergencyPct = 0.10;
+
+        if (currentMode === 'santai') {
+            investPct = 0.10;
+            emergencyPct = 0.05;
+        } else if (currentMode === 'hardcore') {
+            investPct = 0.40;
+            emergencyPct = 0.10;
+        }
+
+        // Initial Calculation for Main Result
+        updateUI(investPct, emergencyPct);
+        
+        // Update Slider default to match mode
+        document.getElementById('investSlider').value = investPct * 100;
+        updateSimulator();
+
+        // Show Results with smooth scroll
+        const resultSection = document.getElementById('resultSection');
+        resultSection.classList.remove('hidden');
+        
+        setTimeout(() => {
+            resultSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 100);
+    }
+
+    // Update UI Function
+    function updateUI(investPct, emergencyPct) {
+        const investAmount = currentIncome * investPct;
+        const emergencyAmount = currentIncome * emergencyPct;
+        
+        // Logic Constraint: Spending is the remainder
+        let spendingAmount = currentIncome - investAmount - emergencyAmount - currentFixed;
+        
+        // Update DOM Elements
+        document.getElementById('displayInvest').innerText = formatIDR(investAmount);
+        document.getElementById('displayEmergency').innerText = formatIDR(emergencyAmount);
+        document.getElementById('displayFixed').innerText = formatIDR(currentFixed);
+        document.getElementById('displaySpending').innerText = formatIDR(spendingAmount);
+        
+        const daily = spendingAmount / 30;
+        document.getElementById('displayDaily').innerText = formatIDR(daily) + " / hari";
+
+        // Visual Bar Logic
+        const total = currentIncome;
+        // Prevent division by zero or weird visual if spending is negative
+        let pInvest = (investAmount / total) * 100;
+        let pEmerg = (emergencyAmount / total) * 100;
+        let pFixed = (currentFixed / total) * 100;
+        let pSpend = (spendingAmount / total) * 100;
+        
+        if (spendingAmount < 0) pSpend = 0; // Don't show negative bar width
+
+        document.getElementById('barInvest').style.width = pInvest + "%";
+        document.getElementById('barEmergency').style.width = pEmerg + "%";
+        document.getElementById('barFixed').style.width = pFixed + "%";
+        document.getElementById('barSpending').style.width = pSpend + "%";
+
+        // AI INSIGHT & ERROR HANDLING
+        const aiBox = document.getElementById('aiBox');
+        const aiText = document.getElementById('aiText');
+        const mainCard = document.getElementById('mainCard');
+
+        if (spendingAmount < 0) {
+            // NEGATIVE SPENDING - DANGER ZONE
+            mainCard.classList.remove('border-l-neon');
+            mainCard.classList.add('border-l-red-500');
+            
+            aiBox.className = "mt-6 p-4 bg-red-900/50 border-l-4 border-red-500 text-white text-sm font-bold animate-pulse";
+            aiText.innerHTML = `⚠️ DARURAT! Lu minus ${formatIDR(Math.abs(spendingAmount))}. GAYA HIDUP LU KETINGGIAN! <br>Opsi lu cuma dua: 1. Cari kerjaan sampingan SEKARANG. 2. Jual barang-barang lu yg ga guna. Jangan harap bisa invest kalau utang numpuk.`;
+            
+            document.getElementById('displaySpending').classList.add('text-red-500');
+        } else {
+            // POSITIVE SPENDING
+            mainCard.classList.add('border-l-neon');
+            mainCard.classList.remove('border-l-red-500');
+            document.getElementById('displaySpending').classList.remove('text-red-500');
+
+            // Reset AI Box style
+            aiBox.className = "mt-6 p-4 bg-slate-800 border-l-4 border-neon text-slate-300 text-sm italic";
+
+            // Generate Advice
+            if (daily < 20000) {
+                aiText.innerText = `Sisa duit lu cuma ${formatIDR(daily)} sehari. Fix makan warteg atau masak mie instan. Jangan gaya-gayaan ngopi di cafe, lu belum mampu.`;
+            } else if (daily < 50000) {
+                aiText.innerText = "Not bad. Cukup buat makan layak 3x sehari, tapi weekend mending rebahan di rumah nonton Netflix. Jangan foya-foya.";
+            } else if (daily < 100000) {
+                aiText.innerText = "Lumayan longgar. Lu bisa jajan enak sesekali, tapi inget target investasinya jangan dicomot lagi!";
+            } else {
+                aiText.innerText = "Wah, sisa duit lu banyak. Pastiin investasi lu udah maksimal. Kalau sisa segini banyak dan lu ga invest lebih, lu rugi bandar.";
+            }
+        }
+    }
+
+    // Simulator Logic
+    const slider = document.getElementById('investSlider');
+    
+    slider.addEventListener('input', updateSimulator);
+
+    function updateSimulator() {
+        if(currentIncome === 0) return;
+
+        const pct = parseInt(slider.value);
+        const investAmount = currentIncome * (pct / 100);
+        
+        // Update Simulator Text
+        document.getElementById('simPercent').innerText = pct + "%";
+        document.getElementById('simNominal').innerText = formatIDR(investAmount);
+
+        // Re-calculate Spend for visual feedback inside main UI? 
+        // No, let's keep the simulator somewhat separate but show projection.
+        
+        // Recalculate main UI based on simulator override? 
+        // Ideally yes to show impact. Let's update the Spending text only contextually
+        // For MVP, let's just project Future Value
+        
+        // Future Value Calc: FV = P * (((1 + r)^n - 1) / r) * (1 + r)
+        // r = 8% / 12 months
+        // n = 5 years * 12 months
+        
+        const r = 0.08 / 12; // 8% annual return assumed
+        const n = 60; // 5 years
+        const P = investAmount;
+
+        let fv = 0;
+        if (P > 0) {
+            fv = P * (((Math.pow(1 + r, n) - 1) / r) * (1 + r));
+        }
+
+        document.getElementById('futureValue').innerText = formatIDR(fv);
+        
+        // Dynamic Quote
+        const quoteEl = document.getElementById('simQuote');
+        if (fv < 10000000) {
+            quoteEl.innerText = "\"Masih dikit. Naikin lagi persennya kalau berani!\"";
+            quoteEl.className = "text-xs text-slate-500 italic";
+        } else if (fv < 50000000) {
+            quoteEl.innerText = "\"Not bad. Bisa buat DP Rumah subsidi atau beli motor cash.\"";
+            quoteEl.className = "text-xs text-neon/70 italic";
+        } else {
+            quoteEl.innerText = "\"NAH INI BARU DUIT! Pertahankan 5 tahun, lu bakal berterima kasih sama diri lu yg sekarang.\"";
+            quoteEl.className = "text-xs text-neon italic font-bold";
+        }
+        
+        // Real-time update of Main UI (Optional, but cool)
+        // Fixed cost stays same, Emergency stays at fixed % from input (let's say 10% base or derived)
+        // Let's recalculate the whole UI based on slider being the new Truth
+        
+        // We need to know current emergency % from the radio buttons roughly
+        let emergPct = 0.10; // default fallback
+        if(currentMode === 'santai') emergPct = 0.05;
+        
+        updateUI(pct/100, emergPct);
+    }
+
+</script>
